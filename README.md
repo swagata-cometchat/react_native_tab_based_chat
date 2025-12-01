@@ -1,21 +1,75 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Building A Messaging UI With Tabs - React Native
 
-# Getting Started
+This guide walks you through creating a **tab-based messaging UI** using **React Native** and **CometChat UIKit**. The UI includes different sections for **Chats, Calls, Users, and Groups**, allowing seamless navigation in a mobile-first experience.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+![Tab-Based Chat Preview](https://via.placeholder.com/400x300/3399FF/FFFFFF?text=Tab-Based+Chat)
 
-## Step 1: Start Metro
+> **Tip:** You can **clone** this project, insert your **CometChat credentials** (App ID, Region, Auth Key) in the configuration, and immediately preview how the UI and messages respond in real time.
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+---
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+## **User Interface Preview**
 
-```sh
-# Using npm
+This layout consists of:
+
+1. **Tab Navigation** – Bottom tabs for switching between Chats, Calls, Users, and Groups
+2. **Sidebar (Conversation List)** – Displays content based on selected tab
+3. **Message View** – Shows the selected chat with real-time messages
+4. **Message Input Box** – Allows users to send messages seamlessly
+
+### **Key Components**
+
+1. **Tab Bar** – Bottom navigation with visual indicators for active tab
+2. **Content Area** – Dynamic content showing conversations, calls, users, or groups
+3. **Chat Interface** – Message header, list, and composer when a conversation is selected
+
+---
+
+## **Quick Setup Guide**
+
+### **Step 1: Configure Your CometChat Credentials**
+
+Open `src/config/cometchat.ts` and replace with your actual credentials:
+
+```typescript
+export const COMETCHAT_CONFIG = {
+  APP_ID: "your-app-id-here",
+  AUTH_KEY: "your-auth-key-here", 
+  REGION: "us", // us, eu, or in
+  
+  // Demo user for automatic login
+  DEMO_USER: "cometchat-uid-1",
+};
+```
+
+### **Step 2: Create Test Data in CometChat Dashboard**
+
+1. Go to your [CometChat Dashboard](https://app.cometchat.com/)
+2. Create users, groups, and enable calling features
+3. Add some test conversations and call logs
+
+### **Step 3: Install Dependencies**
+
+```bash
+npm install
+```
+
+For iOS, also run:
+```bash
+cd ios && pod install && cd ..
+```
+
+### **Step 4: Run the Application**
+
+```bash
+# Start Metro bundler
 npm start
 
-# OR using Yarn
-yarn start
+# Run on Android
+npm run android
+
+# Run on iOS  
+npm run ios
 ```
 
 ## Step 2: Build and run your app
